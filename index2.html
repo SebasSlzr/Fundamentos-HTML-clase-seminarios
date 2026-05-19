@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Página educativa: fundamentos de HTML para estudiantes de grado once." />
+  <meta name="author" content="Sebastián [Apellido]" />
+  <meta name="keywords" content="HTML, frontend, etiquetas, seminario, programación web" />
+  <title>Fundamentos de HTML · Seminario 2026-2</title>
+
+  <style>
+    /* ══════════════════════════════════════════
+       CSS BÁSICO — Aquí también hay comentarios
+       para que veas cómo funciona cada regla
+    ══════════════════════════════════════════ */
+
+    /* Regla general: aplica a TODOS los elementos */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Estilo del cuerpo del documento */
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.7;
+      background-color: #f4f1eb;
+      color: #1a1a1a;
+    }
+
+    /* ── Tipografía general ── */
+    h1 { font-size: 2.4rem;  color: #b5451b; margin-bottom: 0.4rem; }
+    h2 { font-size: 1.9rem;  color: #1b4f8a; margin-bottom: 0.4rem; }
+    h3 { font-size: 1.5rem;  color: #2c7a4b; margin-bottom: 0.4rem; }
+    h4 { font-size: 1.25rem; color: #6b3fa0; margin-bottom: 0.3rem; }
+    h5 { font-size: 1.05rem; color: #b56a00; margin-bottom: 0.3rem; }
+    h6 { font-size: 0.9rem;  color: #555;    margin-bottom: 0.3rem; }
+    p  { margin-bottom: 1rem; }
+
+    /* ── Layout principal ── */
+    .pagina {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* ── Cabecera de la página ── */
+    .cabecera-principal {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+      border-bottom: 5px solid #b5451b;
+    }
+
+    .cabecera-principal h1 {
+      color: #f4d03f;
+      font-family: monospace;
+      font-size: 2rem;
+    }
+
+    .cabecera-principal p {
+      color: #ccc;
+      margin-top: 0.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* ── Etiqueta visual (la que muestra el nombre del tag) ── */
+    .nombre-etiqueta {
+      display: inline-block;
+      background-color: #1a1a2e;
+      color: #f4d03f;
+      font-family: monospace;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Cajas de categoría (agrupa elementos relacionados) ── */
+    .categoria {
+      margin-bottom: 3rem;
+    }
+
+    .titulo-categoria {
+      background-color: #1a1a2e;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      font-family: monospace;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #f4d03f;
+    }
+
+    /* ── Bloque de demostración de cada etiqueta ── */
+    .demo {
+      background-color: white;
+      border: 1px solid #ddd;
+      border-left: 5px solid #ccc;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .explicacion {
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #555;
+      background-color: #f0f0f0;
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      margin-top: 0.6rem;
+      display: block;
+    }
+
+    /* ── Colores por categoría de etiqueta ── */
+
+    /* TEXTO */
+    .demo-texto     { border-left-color: #c0392b; }
+    /* LISTAS */
+    .demo-lista     { border-left-color: #27ae60; }
+    /* TABLAS */
+    .demo-tabla     { border-left-color: #2980b9; }
+    /* FORMULARIOS */
+    .demo-form      { border-left-color: #8e44ad; }
+    /* SEMÁNTICAS */
+    .demo-semantica { border-left-color: #e67e22; }
+    /* MULTIMEDIA */
+    .demo-media     { border-left-color: #16a085; }
+    /* MISCELÁNEAS */
+    .demo-misc      { border-left-color: #7f8c8d; }
+
+    /* ── Colores de fondo por categoría ── */
+    .demo-texto     { background-color: #fff5f5; }
+    .demo-lista     { background-color: #f0fff4; }
+    .demo-tabla     { background-color: #f0f8ff; }
+    .demo-form      { background-color: #fdf2ff; }
+    .demo-semantica { background-color: #fff8f0; }
+    .demo-media     { background-color: #f0fffc; }
+    .demo-misc      { background-color: #f9f9f9; }
+
+    /* ── Estilos para mostrar las etiquetas dentro del contenido ── */
+    .tag-visible {
+      font-family: monospace;
+      font-size: 0.85em;
+      color: #c0392b;
+      background-color: rgba(192, 57, 43, 0.08);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    /* ── Tabla de ejemplo ── */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 0.5rem;
+    }
+
+    table caption {
+      font-weight: bold;
+      margin-bottom: 0.4rem;
+      color: #2980b9;
+      text-align: left;
+      font-family: monospace;
+    }
+
+    th {
+      background-color: #2980b9;
+      color: white;
+      padding: 0.5rem 0.8rem;
+      text-align: left;
+      font-family: monospace;
+    }
+
+    td {
+      padding: 0.5rem 0.8rem;
+      border-bottom: 1px solid #c5d8ea;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #dbeef7;
+    }
+
+    tfoot td {
+      background-color: #2980b9;
+      color: white;
+      font-weight: bold;
+      font-family: monospace;
+      padding: 0.5rem 0.8rem;
+    }
+
+    /* ── Formulario ── */
+    label {
+      display: block;
+      font-weight: bold;
+      margin-top: 0.8rem;
+      margin-bottom: 0.2rem;
+      font-size: 0.9rem;
+      color: #6b3fa0;
+      font-family: monospace;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="search"],
+    input[type="color"],
+    input[type="range"],
+    select,
+    textarea {
+      display: block;
+      width: 100%;
+      max-width: 400px;
+      padding: 0.4rem 0.6rem;
+      border: 1px solid #b08fd4;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+
+    input[type="submit"],
+    input[type="reset"],
+    button {
+      background-color: #8e44ad;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: monospace;
+      font-size: 0.95rem;
+      margin-right: 0.5rem;
+      margin-top: 0.4rem;
+    }
+
+    fieldset {
+      border: 2px solid #b08fd4;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+    }
+
+    legend {
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: bold;
+      color: #6b3fa0;
+      padding: 0 0.5rem;
+    }
+
+    progress, meter {
+      width: 250px;
+      height: 20px;
+      display: block;
+      margin-top: 0.3rem;
+    }
+
+    /* ── Etiquetas semánticas (visualmente delimitadas) ── */
+    .bloque-semantico {
+      border: 2px dashed #e67e22;
+      padding: 1rem;
+      margin: 0.5rem 0;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .bloque-semantico::before {
+      content: attr(data-tag);
+      position: absolute;
+      top: -12px;
+      left: 10px;
+      background-color: #e67e22;
+      color: white;
+      font-family: monospace;
+      font-size: 0.75rem;
+      padding: 1px 8px;
+      border-radius: 10px;
+    }
+
+    /* ── Colores para la sección semántica ── */
+    .sem-header  { border-color: #e74c3c; }
+    .sem-header::before  { background-color: #e74c3c; }
+
+    .sem-nav     { border-color: #3498db; }
+    .sem-nav::before     { background-color: #3498db; }
+
+    .sem-main    { border-color: #27ae60; }
+    .sem-main::before    { background-color: #27ae60; }
+
+    .sem-article { border-color: #9b59b6; }
+    .sem-article::before { background-color: #9b59b6; }
+
+    .sem-section { border-color: #f39c12; }
+    .sem-section::before { background-color: #f39c12; }
+
+    .sem-aside   { border-color: #1abc9c; }
+    .sem-aside::before   { background-color: #1abc9c; }
+
+    .sem-footer  { border-color: #7f8c8d; }
+    .sem-footer::before  { background-color: #7f8c8d; }
+
+    /* ── Código y preformateado ── */
+    pre {
+      background-color: #1e1e2e;
+      color: #cdd6f4;
+      padding: 1rem 1.25rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+
+    code {
+      font-family: monospace;
+      background-color: #e8e8e8;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.9em;
+      color: #c0392b;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    kbd {
+      background-color: #333;
+      color: #f4d03f;
+      font-family: monospace;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      border-bottom: 2px solid #111;
+    }
+
+    /* ── Blockquote ── */
+    blockquote {
+      border-left: 4px solid #c0392b;
+      padding: 0.75rem 1.25rem;
+      margin: 0.5rem 0;
+      background-color: #fef9f9;
+      font-style: italic;
+      color: #555;
+    }
+
+    /* ── Definición (dl, dt, dd) ── */
+    dt {
+      font-weight: bold;
+      color: #27ae60;
+      font-family: monospace;
+      margin-top: 0.5rem;
+    }
+
+    dd {
+      margin-left: 1.5rem;
+      color: #444;
+    }
+
+    /* ── Abbr ── */
+    abbr {
+      text-decoration: underline dotted;
+      cursor: help;
+      color: #2980b9;
+    }
+
+    /* ── Mark ── */
+    mark {
+      background-color: #f4d03f;
+      color: #1a1a1a;
+      padding: 1px 3px;
+    }
+
+    /* ── Details / Summary ── */
+    details {
+      border: 1px solid #aaa;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      background-color: #fafafa;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      font-family: monospace;
+      color: #2980b9;
+    }
+
+    details[open] summary {
+      margin-bottom: 0.6rem;
+    }
+
+    /* ── HR ── */
+    hr {
+      border: none;
+      border-top: 2px dashed #aaa;
+      margin: 1rem 0;
+    }
+
+    /* ── Figure / Figcaption ── */
+    figure {
+      border: 1px solid #16a085;
+      padding: 0.75rem;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 0.5rem 0;
+    }
+
+    figcaption {
+      font-size: 0.85rem;
+      color: #16a085;
+      text-align: center;
+      margin-top: 0.4rem;
+      font-family: monospace;
+    }
+
+    /* ── Address ── */
+    address {
+      font-style: italic;
+      color: #555;
+      border-left: 3px solid #aaa;
+      padding-left: 0.75rem;
+    }
+
+    /* ── Progress y Meter ── */
+    .etiqueta-valor {
+      font-family: monospace;
+      font-size: 0.82rem;
+      color: #555;
+    }
+
+    /* ── Barra lateral de nota ── */
+    .nota-html {
+      background-color: #fffbea;
+      border: 1px solid #f4d03f;
+      border-left: 5px solid #f4d03f;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+
+    .nota-html strong {
+      color: #b5451b;
+      font-family: monospace;
+    }
+
+    /* ── Pie de página ── */
+    .pie-pagina {
+      background-color: #1a1a2e;
+      color: #aaa;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      font-size: 0.88rem;
+      font-family: monospace;
+    }
+
+    .pie-pagina span {
+      color: #f4d03f;
+    }
+
+    /* ── Sección de leyenda de colores ── */
+    .leyenda {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .leyenda-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: monospace;
+      font-size: 0.82rem;
+    }
+
+    .leyenda-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    /* ── Responsive básico ── */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.7rem; }
+      h2 { font-size: 1.4rem; }
+      .pagina { padding: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════════════════════════
+       CABECERA PRINCIPAL DE LA PÁGINA
+  ══════════════════════════════════════════ -->
+  <div class="cabecera-principal">
+    <h1>&lt;html&gt; Fundamentos de HTML &lt;/html&gt;</h1>
+    <p>
+      En esta página vamos a explorar las etiquetas del lenguaje HTML.
+      Cada elemento <strong>muestra sus propias etiquetas</strong> para que puedas ver
+      exactamente qué produce cada una.
+    </p>
+    <p style="color:#f4d03f; font-family:monospace; font-size:0.9rem; margin-top:0.75rem;">
+      Seminario de Programación Frontend · 2026-2 · Sebastián [Apellido]
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       CONTENIDO PRINCIPAL
+  ══════════════════════════════════════════ -->
+  <div class="pagina">
+
+    <!-- Leyenda de colores -->
+    <div class="nota-html">
+      <strong>Nota:</strong> cada bloque tiene un borde de color según su categoría.
+      La franja de color indica qué tipo de etiqueta estás viendo.
+    </div>
+
+    <div class="leyenda">
+      <div class="leyenda-item"><div class="leyenda-color" style="background:#c0392b"></div> Texto</div>
+      <div class="leyenda-item"><div class="leyenda-color" style="background:#27ae60"></div> Listas</div>
+      <div class="leyenda-item"><div class="leyenda-color" style="background:#2980b9"></div> Tablas</div>
+      <div class="leyenda-item"><div class="leyenda-color" style="background:#8e44ad"></div> Formularios</div>
+      <div class="leyenda-item"><div class="leyenda-color" style="background:#e67e22"></div> Semánticas</div>
+      <div class="leyenda-item"><div class="leyenda-color" style="background:#16a085"></div> Multimedia</div>
+      <div class="leyenda-item"><div class="leyenda-color" style="background:#7f8c8d"></div> Misceláneas</div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 1 — ENCABEZADOS
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 01 — Encabezados &lt;h1&gt; al &lt;h6&gt;</div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;h1&gt;</span>
+        <h1>&lt;h1&gt; Soy el encabezado más grande — nivel 1 &lt;/h1&gt;</h1>
+        <span class="explicacion">Úsalo solo una vez por página. Define el título principal.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;h2&gt;</span>
+        <h2>&lt;h2&gt; Encabezado de sección — nivel 2 &lt;/h2&gt;</h2>
+        <span class="explicacion">Para los títulos de las secciones principales.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;h3&gt;</span>
+        <h3>&lt;h3&gt; Sub-sección — nivel 3 &lt;/h3&gt;</h3>
+        <span class="explicacion">Sub-títulos dentro de una sección h2.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;h4&gt;</span>
+        <h4>&lt;h4&gt; Título de cuarto nivel &lt;/h4&gt;</h4>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;h5&gt;</span>
+        <h5>&lt;h5&gt; Título de quinto nivel &lt;/h5&gt;</h5>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;h6&gt;</span>
+        <h6>&lt;h6&gt; Título de sexto nivel — el más pequeño &lt;/h6&gt;</h6>
+        <span class="explicacion">Los 6 niveles forman una jerarquía de contenido (como un índice de libro).</span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 2 — PÁRRAFOS Y TEXTO
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 02 — Párrafos y formato de texto</div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;p&gt;</span>
+        <p>&lt;p&gt; Soy un párrafo. HTML ignora los saltos de línea en el código fuente, así que
+           necesitas esta etiqueta para crear bloques de texto separados. &lt;/p&gt;</p>
+        <span class="explicacion">Es la etiqueta de texto más usada. Cada &lt;p&gt; crea un bloque separado.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;strong&gt; y &lt;b&gt;</span>
+        <p>
+          <strong>&lt;strong&gt; Texto importante — negrita semántica &lt;/strong&gt;</strong>
+          &nbsp;·&nbsp;
+          <b>&lt;b&gt; Negrita sin énfasis semántico &lt;/b&gt;</b>
+        </p>
+        <span class="explicacion">&lt;strong&gt; implica importancia. &lt;b&gt; es solo estilo visual.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;em&gt; y &lt;i&gt;</span>
+        <p>
+          <em>&lt;em&gt; Texto con énfasis — cursiva semántica &lt;/em&gt;</em>
+          &nbsp;·&nbsp;
+          <i>&lt;i&gt; Cursiva sin énfasis semántico &lt;/i&gt;</i>
+        </p>
+        <span class="explicacion">&lt;em&gt; indica énfasis real. &lt;i&gt; es solo estilo visual (ej: términos técnicos).</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;u&gt; &lt;s&gt; &lt;mark&gt; &lt;small&gt;</span>
+        <p>
+          <u>&lt;u&gt; subrayado &lt;/u&gt;</u> &nbsp;·&nbsp;
+          <s>&lt;s&gt; tachado — texto obsoleto &lt;/s&gt;</s> &nbsp;·&nbsp;
+          <mark>&lt;mark&gt; texto resaltado &lt;/mark&gt;</mark> &nbsp;·&nbsp;
+          <small>&lt;small&gt; letra pequeña (notas legales) &lt;/small&gt;</small>
+        </p>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;sup&gt; y &lt;sub&gt;</span>
+        <p>
+          Fórmula: H<sub>&lt;sub&gt;2&lt;/sub&gt;</sub>O
+          &nbsp;·&nbsp;
+          Potencia: x<sup>&lt;sup&gt;2&lt;/sup&gt;</sup>
+        </p>
+        <span class="explicacion">&lt;sub&gt; baja el texto (subíndice). &lt;sup&gt; lo sube (superíndice).</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;br&gt;</span>
+        <p>
+          Esta línea termina aquí.<br />
+          &lt;br&gt; forzó el salto de línea.<br />
+          Y otra línea más.
+        </p>
+        <span class="explicacion">&lt;br&gt; es una etiqueta vacía (sin cierre) que inserta un salto de línea.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;abbr&gt;</span>
+        <p>
+          La etiqueta <abbr title="HyperText Markup Language">&lt;abbr title="HyperText Markup Language"&gt; HTML &lt;/abbr&gt;</abbr>
+          define abreviaciones. Pasa el cursor encima.
+        </p>
+        <span class="explicacion">El atributo title muestra un tooltip con el significado completo.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;blockquote&gt; y &lt;q&gt;</span>
+        <blockquote>
+          &lt;blockquote&gt; "Cualquier persona puede aprender a programar.
+          La única barrera es empezar." — anónimo &lt;/blockquote&gt;
+        </blockquote>
+        <p>Texto normal con <q>&lt;q&gt; una cita corta inline &lt;/q&gt;</q> dentro de él.</p>
+        <span class="explicacion">&lt;blockquote&gt; para citas largas en bloque. &lt;q&gt; para citas dentro de un párrafo.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;cite&gt;</span>
+        <p>Libro: <cite>&lt;cite&gt; HTML y CSS: Design and Build Websites — Jon Duckett &lt;/cite&gt;</cite></p>
+        <span class="explicacion">&lt;cite&gt; referencia el título de una obra (libro, película, canción, etc.).</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;address&gt;</span>
+        <address>
+          &lt;address&gt;<br />
+          Universidad Autónoma de Manizales<br />
+          Antigua Estación del Ferrocarril, Manizales, Caldas<br />
+          &lt;/address&gt;
+        </address>
+        <span class="explicacion">Información de contacto o dirección del autor/organización.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;code&gt; &lt;kbd&gt; &lt;var&gt; &lt;samp&gt;</span>
+        <p>
+          <code>&lt;code&gt; console.log("hola") &lt;/code&gt;</code> — código inline.
+        </p>
+        <p>
+          Presiona <kbd>&lt;kbd&gt; Ctrl + S &lt;/kbd&gt;</kbd> para guardar.
+        </p>
+        <p>
+          La variable <var>&lt;var&gt; x &lt;/var&gt;</var> vale 10.
+        </p>
+        <p>
+          Resultado: <samp>&lt;samp&gt; Error 404: Not Found &lt;/samp&gt;</samp>
+        </p>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;pre&gt;</span>
+        <pre>&lt;pre&gt;
+  Este bloque respeta
+      los espacios   y
+  los saltos de línea
+  exactamente como los escribiste.
+&lt;/pre&gt;</pre>
+        <span class="explicacion">Pre-formateado. Ideal para mostrar código fuente con indentación.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;span&gt;</span>
+        <p>
+          El &lt;span&gt; es un contenedor <span style="color:#c0392b; font-weight:bold;">&lt;span style="color:red"&gt; inline sin significado semántico &lt;/span&gt;</span>
+          que sirve para aplicar estilos a partes de un texto.
+        </p>
+        <span class="explicacion">&lt;span&gt; no hace nada por sí solo. Su poder viene del CSS o JavaScript.</span>
+      </div>
+
+      <div class="demo demo-texto">
+        <span class="nombre-etiqueta">&lt;a&gt;</span>
+        <p>
+          <a href="https://developer.mozilla.org" target="_blank">
+            &lt;a href="https://developer.mozilla.org" target="_blank"&gt; MDN Web Docs — el mejor manual de HTML &lt;/a&gt;
+          </a>
+        </p>
+        <p>
+          <a href="#que-es-html">
+            &lt;a href="#que-es-html"&gt; Enlace interno a esta misma página &lt;/a&gt;
+          </a>
+        </p>
+        <span class="explicacion">El atributo href define el destino. target="_blank" abre en una pestaña nueva.</span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 3 — LISTAS
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 03 — Listas &lt;ul&gt; &lt;ol&gt; &lt;dl&gt;</div>
+
+      <div class="demo demo-lista">
+        <span class="nombre-etiqueta">&lt;ul&gt; — Lista desordenada (bullets)</span>
+        <ul>
+          <li>&lt;ul&gt; &lt;li&gt; HTML &lt;/li&gt;</li>
+          <li>&lt;li&gt; CSS &lt;/li&gt;</li>
+          <li>&lt;li&gt; JavaScript &lt;/li&gt;</li>
+          <li>&lt;li&gt; Este es el último ítem &lt;/li&gt; &lt;/ul&gt;</li>
+        </ul>
+        <span class="explicacion">Úsala cuando el orden no importa.</span>
+      </div>
+
+      <div class="demo demo-lista">
+        <span class="nombre-etiqueta">&lt;ol&gt; — Lista ordenada (numerada)</span>
+        <ol>
+          <li>&lt;ol&gt; &lt;li&gt; Abrir el editor de código &lt;/li&gt;</li>
+          <li>&lt;li&gt; Crear el archivo index.html &lt;/li&gt;</li>
+          <li>&lt;li&gt; Escribir la estructura básica &lt;/li&gt;</li>
+          <li>&lt;li&gt; Guardar y abrir en el navegador &lt;/li&gt; &lt;/ol&gt;</li>
+        </ol>
+        <span class="explicacion">Úsala cuando el orden sí importa (instrucciones, pasos, rankings).</span>
+      </div>
+
+      <div class="demo demo-lista">
+        <span class="nombre-etiqueta">&lt;ul&gt; anidado — Lista dentro de lista</span>
+        <ul>
+          <li>&lt;li&gt; Frontend
+            <ul>
+              <li>&lt;li&gt; HTML &lt;/li&gt;</li>
+              <li>&lt;li&gt; CSS &lt;/li&gt;</li>
+              <li>&lt;li&gt; JavaScript &lt;/li&gt;</li>
+            </ul>
+          </li>
+          <li>&lt;li&gt; Backend
+            <ul>
+              <li>&lt;li&gt; Python / Django &lt;/li&gt;</li>
+              <li>&lt;li&gt; Java / Spring &lt;/li&gt;</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="demo demo-lista">
+        <span class="nombre-etiqueta">&lt;dl&gt; — Lista de definiciones</span>
+        <dl>
+          <dt>&lt;dt&gt; HTML &lt;/dt&gt;</dt>
+          <dd>&lt;dd&gt; Lenguaje de marcado para estructurar páginas web. &lt;/dd&gt;</dd>
+
+          <dt>&lt;dt&gt; CSS &lt;/dt&gt;</dt>
+          <dd>&lt;dd&gt; Hojas de estilo en cascada para el diseño visual. &lt;/dd&gt;</dd>
+
+          <dt>&lt;dt&gt; DOM &lt;/dt&gt;</dt>
+          <dd>&lt;dd&gt; Modelo de objetos del documento que JavaScript puede manipular. &lt;/dd&gt;</dd>
+        </dl>
+        <span class="explicacion">Ideal para glosarios, FAQs o pares término-descripción.</span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 4 — TABLAS
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 04 — Tablas &lt;table&gt;</div>
+
+      <div class="demo demo-tabla">
+        <span class="nombre-etiqueta">&lt;table&gt; &lt;thead&gt; &lt;tbody&gt; &lt;tfoot&gt; &lt;tr&gt; &lt;th&gt; &lt;td&gt; &lt;caption&gt;</span>
+
+        <table>
+          <caption>&lt;caption&gt; Comparativa de tecnologías Frontend &lt;/caption&gt;
+
+          <thead>
+            <tr>
+              <th>&lt;th&gt; Tecnología &lt;/th&gt;</th>
+              <th>&lt;th&gt; Tipo &lt;/th&gt;</th>
+              <th>&lt;th&gt; Año creación &lt;/th&gt;</th>
+              <th>&lt;th&gt; Creador &lt;/th&gt;</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>&lt;td&gt; HTML &lt;/td&gt;</td>
+              <td>&lt;td&gt; Lenguaje de marcado &lt;/td&gt;</td>
+              <td>&lt;td&gt; 1991 &lt;/td&gt;</td>
+              <td>&lt;td&gt; Tim Berners-Lee &lt;/td&gt;</td>
+            </tr>
+            <tr>
+              <td>&lt;td&gt; CSS &lt;/td&gt;</td>
+              <td>&lt;td&gt; Hoja de estilos &lt;/td&gt;</td>
+              <td>&lt;td&gt; 1996 &lt;/td&gt;</td>
+              <td>&lt;td&gt; Håkon Wium Lie &lt;/td&gt;</td>
+            </tr>
+            <tr>
+              <td>&lt;td&gt; JavaScript &lt;/td&gt;</td>
+              <td>&lt;td&gt; Lenguaje de programación &lt;/td&gt;</td>
+              <td>&lt;td&gt; 1995 &lt;/td&gt;</td>
+              <td>&lt;td&gt; Brendan Eich &lt;/td&gt;</td>
+            </tr>
+          </tbody>
+
+          <tfoot>
+            <tr>
+              <td colspan="4">&lt;tfoot&gt; &lt;td colspan="4"&gt; Las tres tecnologías forman el núcleo del frontend &lt;/td&gt; &lt;/tfoot&gt;</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <span class="explicacion">Las tablas son para DATOS tabulares, no para diseño de layout. colspan une columnas, rowspan une filas.</span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 5 — FORMULARIOS
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 05 — Formularios &lt;form&gt; y sus elementos</div>
+
+      <div class="demo demo-form">
+        <span class="nombre-etiqueta">&lt;form&gt; — Contenedor del formulario</span>
+
+        <form action="#" method="get">
+
+          <!-- FIELDSET agrupa campos relacionados -->
+          <fieldset>
+            <legend>&lt;legend&gt; Datos personales &lt;/legend&gt;
+
+            <label for="nombre">&lt;label&gt; Nombre completo: &lt;/label&gt;
+            <input type="text" id="nombre" name="nombre" placeholder="&lt;input type=text&gt;" />
+
+            <label for="email">&lt;label&gt; Correo electrónico: &lt;/label&gt;
+            <input type="email" id="email" name="email" placeholder="&lt;input type=email&gt;" />
+
+            <label for="password">&lt;label&gt; Contraseña: &lt;/label&gt;
+            <input type="password" id="password" name="password" placeholder="&lt;input type=password&gt;" />
+
+            <label for="telefono">&lt;label&gt; Teléfono: &lt;/label&gt;
+            <input type="tel" id="telefono" name="telefono" placeholder="&lt;input type=tel&gt;" />
+          </fieldset>
+
+          <fieldset>
+            <legend>&lt;legend&gt; Datos adicionales &lt;/legend&gt;
+
+            <label for="edad">&lt;label&gt; Edad: &lt;/label&gt;
+            <input type="number" id="edad" name="edad" min="15" max="99" placeholder="&lt;input type=number&gt;" />
+
+            <label for="fecha">&lt;label&gt; Fecha de nacimiento: &lt;/label&gt;
+            <input type="date" id="fecha" name="fecha" />
+            <span class="explicacion" style="margin-top:0.1rem">&lt;input type="date"&gt;</span>
+
+            <label for="web">&lt;label&gt; Tu página web: &lt;/label&gt;
+            <input type="url" id="web" name="web" placeholder="&lt;input type=url&gt; https://..." />
+
+            <label for="buscar">&lt;label&gt; Búsqueda: &lt;/label&gt;
+            <input type="search" id="buscar" name="buscar" placeholder="&lt;input type=search&gt;" />
+          </fieldset>
+
+          <fieldset>
+            <legend>&lt;legend&gt; Opciones y selecciones &lt;/legend&gt;
+
+            <!-- SELECT / OPTION / OPTGROUP -->
+            <label for="semestre">&lt;label&gt; Semestre actual: &lt;/label&gt;
+            <select id="semestre" name="semestre">
+              <optgroup label="&lt;optgroup label='Primeros semestres'&gt;">
+                <option value="1">&lt;option&gt; Primer semestre &lt;/option&gt;</option>
+                <option value="2">&lt;option&gt; Segundo semestre &lt;/option&gt;</option>
+                <option value="3">&lt;option&gt; Tercer semestre &lt;/option&gt;</option>
+              </optgroup>
+              <optgroup label="&lt;optgroup label='Semestres avanzados'&gt;">
+                <option value="6" selected>&lt;option selected&gt; Sexto semestre &lt;/option&gt;</option>
+              </optgroup>
+            </select>
+
+            <!-- TEXTAREA -->
+            <label for="comentario">&lt;label&gt; Comentario: &lt;/label&gt;
+            <textarea id="comentario" name="comentario" rows="3">&lt;textarea&gt; Soy un campo de texto multilínea. Puedo expandirme. &lt;/textarea&gt;</textarea>
+
+            <!-- DATALIST -->
+            <label for="ciudad">&lt;label&gt; Ciudad: &lt;/label&gt;
+            <input type="text" id="ciudad" name="ciudad" list="ciudades" placeholder="&lt;input list='ciudades'&gt;" />
+            <datalist id="ciudades">
+              <option value="Manizales">&lt;option&gt;</option>
+              <option value="Medellín">&lt;option&gt;</option>
+              <option value="Bogotá">&lt;option&gt;</option>
+              <option value="Cali">&lt;option&gt;</option>
+            </datalist>
+            <span class="explicacion">&lt;datalist&gt; ofrece sugerencias pero permite escribir libremente.</span>
+
+            <!-- RADIO BUTTONS -->
+            <label>&lt;label&gt; ¿Qué tecnología prefieres? &lt;/label&gt;
+            <label style="font-weight:normal; display:inline-flex; align-items:center; gap:0.3rem; margin-top:0.4rem;">
+              <input type="radio" name="tecnologia" value="html" />
+              &lt;input type="radio"&gt; HTML
+            </label>
+            <label style="font-weight:normal; display:inline-flex; align-items:center; gap:0.3rem; margin-left:1rem;">
+              <input type="radio" name="tecnologia" value="css" />
+              &lt;input type="radio"&gt; CSS
+            </label>
+            <label style="font-weight:normal; display:inline-flex; align-items:center; gap:0.3rem; margin-left:1rem;">
+              <input type="radio" name="tecnologia" value="js" />
+              &lt;input type="radio"&gt; JavaScript
+            </label>
+
+            <!-- CHECKBOXES -->
+            <label>&lt;label&gt; Frameworks que conoces: &lt;/label&gt;
+            <label style="font-weight:normal; display:inline-flex; align-items:center; gap:0.3rem; margin-top:0.4rem;">
+              <input type="checkbox" name="fw" value="react" />
+              &lt;input type="checkbox"&gt; React
+            </label>
+            <label style="font-weight:normal; display:inline-flex; align-items:center; gap:0.3rem; margin-left:1rem;">
+              <input type="checkbox" name="fw" value="angular" checked />
+              &lt;input type="checkbox" checked&gt; Angular
+            </label>
+            <label style="font-weight:normal; display:inline-flex; align-items:center; gap:0.3rem; margin-left:1rem;">
+              <input type="checkbox" name="fw" value="vue" />
+              &lt;input type="checkbox"&gt; Vue
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>&lt;legend&gt; Valores especiales &lt;/legend&gt;
+
+            <!-- COLOR -->
+            <label for="color-fav">&lt;label&gt; Color favorito: &lt;/label&gt;
+            <input type="color" id="color-fav" name="color-fav" value="#4fffb0" />
+            <span class="explicacion">&lt;input type="color"&gt; — abre un selector de color</span>
+
+            <!-- RANGE -->
+            <label for="nivel">&lt;label&gt; Nivel de conocimiento en HTML (0-10): &lt;/label&gt;
+            <input type="range" id="nivel" name="nivel" min="0" max="10" value="3" />
+            <span class="explicacion">&lt;input type="range"&gt; — deslizador de rango</span>
+
+            <!-- FILE -->
+            <label for="archivo">&lt;label&gt; Subir archivo: &lt;/label&gt;
+            <input type="file" id="archivo" name="archivo" />
+            <span class="explicacion">&lt;input type="file"&gt;</span>
+
+            <!-- HIDDEN (no visible, pero existe en el DOM) -->
+            <input type="hidden" name="origen" value="seminario-2026" />
+            <span class="explicacion">&lt;input type="hidden" name="origen" value="seminario-2026"&gt; — este campo NO es visible pero sí existe (ver con F12).</span>
+
+            <!-- PROGRESS y METER -->
+            <label>&lt;label&gt; Barra de progreso: &lt;/label&gt;
+            <progress value="65" max="100"></progress>
+            <span class="explicacion">&lt;progress value="65" max="100"&gt; — progreso de una tarea</span>
+
+            <label>&lt;label&gt; Medidor (meter): &lt;/label&gt;
+            <meter value="0.75" min="0" max="1" low="0.3" high="0.8" optimum="1"></meter>
+            <span class="explicacion">&lt;meter value="0.75"&gt; — valor dentro de un rango conocido</span>
+          </fieldset>
+
+          <!-- BOTONES -->
+          <div style="margin-top:1rem;">
+            <input type="submit" value="&lt;input type=submit&gt; Enviar" />
+            <input type="reset"  value="&lt;input type=reset&gt; Limpiar" />
+            <button type="button">&lt;button type=button&gt; Botón genérico &lt;/button&gt;</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 6 — ETIQUETAS SEMÁNTICAS
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 06 — Etiquetas semánticas (HTML5)</div>
+
+      <div class="demo demo-semantica">
+        <span class="nombre-etiqueta">Estructura semántica de una página típica</span>
+        <p style="font-family:monospace; font-size:0.85rem; color:#555; margin-bottom:1rem;">
+          Las etiquetas semánticas le dicen al navegador y a los motores de búsqueda
+          QUÉ significa cada parte de la página, no solo cómo se ve.
+        </p>
+
+        <div class="bloque-semantico sem-header" data-tag="&lt;header&gt;">
+          <p>&lt;header&gt; — Encabezado de la página o sección. Suele contener el logo, título y navegación principal. &lt;/header&gt;</p>
+
+          <div class="bloque-semantico sem-nav" data-tag="&lt;nav&gt;" style="margin-top:0.75rem;">
+            <p>&lt;nav&gt; — Navegación principal. Contiene los enlaces de menú. &lt;/nav&gt;</p>
+            <nav style="margin-top:0.4rem;">
+              <a href="#" style="margin-right:1rem;">Inicio</a>
+              <a href="#" style="margin-right:1rem;">Sobre mí</a>
+              <a href="#">Contacto</a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="bloque-semantico sem-main" data-tag="&lt;main&gt;" style="margin-top:1rem;">
+          <p>&lt;main&gt; — Contenido principal de la página. Solo debe haber uno. &lt;/main&gt;</p>
+
+          <div class="bloque-semantico sem-article" data-tag="&lt;article&gt;" style="margin-top:0.75rem;">
+            <p>&lt;article&gt; — Contenido independiente y reutilizable (una noticia, un post de blog, una tarjeta de producto). &lt;/article&gt;</p>
+
+            <div class="bloque-semantico sem-section" data-tag="&lt;section&gt;" style="margin-top:0.75rem;">
+              <p>&lt;section&gt; — Agrupación temática de contenido dentro de un artículo o página. Debe tener un encabezado propio. &lt;/section&gt;</p>
+            </div>
+          </div>
+
+          <div class="bloque-semantico sem-aside" data-tag="&lt;aside&gt;" style="margin-top:0.75rem;">
+            <p>&lt;aside&gt; — Contenido relacionado pero secundario (barra lateral, publicidad, notas al margen). &lt;/aside&gt;</p>
+          </div>
+        </div>
+
+        <div class="bloque-semantico sem-footer" data-tag="&lt;footer&gt;" style="margin-top:1rem;">
+          <p>&lt;footer&gt; — Pie de página. Suele contener derechos de autor, enlaces legales, contacto. &lt;/footer&gt;</p>
+        </div>
+      </div>
+
+      <div class="demo demo-semantica" style="margin-top:1rem;">
+        <span class="nombre-etiqueta">&lt;div&gt; — El contenedor genérico</span>
+        <div style="border:2px solid #e67e22; padding:0.75rem; border-radius:6px; background:#fff8f0;">
+          &lt;div&gt; No tiene significado semántico. Es una caja genérica para agrupar
+          elementos y aplicarles estilos con CSS. Se puede usar libremente. &lt;/div&gt;
+        </div>
+        <span class="explicacion">Cuando no hay una etiqueta semántica que aplique, usa &lt;div&gt;. Para texto inline sin semántica, usa &lt;span&gt;.</span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 7 — MULTIMEDIA
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 07 — Multimedia &lt;img&gt; &lt;figure&gt; &lt;video&gt; &lt;audio&gt;</div>
+
+      <div class="demo demo-media">
+        <span class="nombre-etiqueta">&lt;img&gt;</span>
+        <figure>
+          <img
+            src="https://via.placeholder.com/300x160/16a085/ffffff?text=img+src"
+            alt="Imagen de ejemplo con texto img src"
+            width="300"
+            height="160"
+          />
+          <figcaption>
+            &lt;figcaption&gt; Esta imagen usa un placeholder — reemplaza src con tu ruta &lt;/figcaption&gt;
+          </figcaption>
+        </figure>
+        <span class="explicacion">
+          &lt;img src="ruta.jpg" alt="descripción" width="300" height="160"&gt; — el atributo alt es obligatorio (accesibilidad y SEO).
+        </span>
+      </div>
+
+      <div class="demo demo-media">
+        <span class="nombre-etiqueta">&lt;figure&gt; y &lt;figcaption&gt;</span>
+        <figure>
+          <img
+            src="https://via.placeholder.com/280x120/2980b9/ffffff?text=figure+figcaption"
+            alt="Ejemplo de figure"
+            width="280"
+          />
+          <figcaption>&lt;figcaption&gt; Descripción de la imagen dentro de figure &lt;/figcaption&gt;</figcaption>
+        </figure>
+        <span class="explicacion">&lt;figure&gt; agrupa una imagen con su descripción. Son semánticamente uno mismo.</span>
+      </div>
+
+      <div class="demo demo-media">
+        <span class="nombre-etiqueta">&lt;video&gt;</span>
+        <video
+          width="320"
+          controls
+          poster="https://via.placeholder.com/320x180/1a1a2e/f4d03f?text=video+poster"
+          style="display:block; border-radius:6px; margin-bottom:0.4rem;"
+        >
+          <source src="video-ejemplo.mp4" type="video/mp4" />
+          &lt;source src="video.mp4" type="video/mp4"&gt;
+          Tu navegador no soporta el elemento video.
+        </video>
+        <span class="explicacion">
+          &lt;video src="archivo.mp4" controls width="320"&gt; — controls muestra los botones de reproducción.
+        </span>
+      </div>
+
+      <div class="demo demo-media">
+        <span class="nombre-etiqueta">&lt;audio&gt;</span>
+        <audio controls style="display:block; margin-bottom:0.4rem;">
+          <source src="audio-ejemplo.mp3" type="audio/mpeg" />
+          Tu navegador no soporta el elemento audio.
+        </audio>
+        <span class="explicacion">
+          &lt;audio controls&gt;&lt;source src="audio.mp3" type="audio/mpeg"&gt;&lt;/audio&gt;
+        </span>
+      </div>
+
+      <div class="demo demo-media">
+        <span class="nombre-etiqueta">&lt;iframe&gt;</span>
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=-75.51%2C5.06%2C-75.49%2C5.07&layer=mapnik"
+          width="400"
+          height="200"
+          loading="lazy"
+          title="Mapa de Manizales"
+          style="border:1px solid #16a085; border-radius:6px; display:block;"
+        ></iframe>
+        <span class="explicacion">
+          &lt;iframe src="url"&gt; — incrusta otra página web dentro de la tuya. Así se insertan mapas, videos de YouTube, etc.
+        </span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 8 — ELEMENTOS MISCELÁNEOS
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 08 — Elementos misceláneos</div>
+
+      <div class="demo demo-misc">
+        <span class="nombre-etiqueta">&lt;hr&gt;</span>
+        <p>Párrafo antes del separador.</p>
+        <hr />
+        <p>&lt;hr&gt; inserta una línea horizontal divisoria. Es una etiqueta vacía (sin cierre).</p>
+      </div>
+
+      <div class="demo demo-misc">
+        <span class="nombre-etiqueta">&lt;details&gt; y &lt;summary&gt;</span>
+        <details>
+          <summary>&lt;summary&gt; Haz clic para expandir este bloque &lt;/summary&gt;</summary>
+          <p style="margin-top:0.5rem;">
+            &lt;details&gt; crea un bloque colapsable sin necesidad de JavaScript.
+            El elemento &lt;summary&gt; es el texto visible cuando está cerrado.
+            Este contenido aparece al hacer clic.
+          </p>
+        </details>
+
+        <details style="margin-top:0.5rem;">
+          <summary>&lt;summary&gt; ¿Qué es el DOM? &lt;/summary&gt;</summary>
+          <p style="margin-top:0.5rem;">
+            El Document Object Model (DOM) es la representación en árbol del HTML
+            que el navegador construye en memoria. JavaScript puede manipularlo
+            para cambiar el contenido de la página sin recargar.
+          </p>
+        </details>
+      </div>
+
+      <div class="demo demo-misc">
+        <span class="nombre-etiqueta">&lt;time&gt;</span>
+        <p>
+          Este seminario inicia el
+          <time datetime="2026-01-20">&lt;time datetime="2026-01-20"&gt; 20 de enero de 2026 &lt;/time&gt;</time>.
+        </p>
+        <span class="explicacion">Marca fechas y horas de forma legible para máquinas. El atributo datetime usa formato ISO.</span>
+      </div>
+
+      <div class="demo demo-misc">
+        <span class="nombre-etiqueta">&lt;del&gt; y &lt;ins&gt;</span>
+        <p>
+          El precio era <del>&lt;del&gt; $200.000 COP &lt;/del&gt;</del>
+          y ahora es <ins>&lt;ins&gt; $150.000 COP &lt;/ins&gt;</ins>.
+        </p>
+        <span class="explicacion">&lt;del&gt; marca texto eliminado (tachado). &lt;ins&gt; marca texto insertado (subrayado).</span>
+      </div>
+
+      <div class="demo demo-misc">
+        <span class="nombre-etiqueta">&lt;bdo&gt; — Dirección del texto</span>
+        <p>
+          <bdo dir="rtl">&lt;bdo dir="rtl"&gt; Este texto se escribe al revés &lt;/bdo&gt;</bdo>
+        </p>
+        <span class="explicacion">dir="rtl" = Right To Left. Útil para idiomas como árabe o hebreo.</span>
+      </div>
+
+      <div class="demo demo-misc">
+        <span class="nombre-etiqueta">&lt;wbr&gt; — Sugerencia de salto de línea</span>
+        <p>
+          URL larga: https://www.<wbr />&lt;wbr&gt;universidadautonomademanizales.<wbr />&lt;wbr&gt;edu.<wbr />co
+        </p>
+        <span class="explicacion">&lt;wbr&gt; sugiere dónde puede romper la línea el navegador si es necesario, sin insertar un guion.</span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 9 — RESUMEN DE ATRIBUTOS
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 09 — Atributos globales (van en cualquier etiqueta)</div>
+
+      <div class="demo demo-misc">
+        <p>
+          Cualquier etiqueta HTML puede recibir estos atributos:
+        </p>
+        <dl>
+          <dt>id</dt>
+          <dd>Identificador único: <code>&lt;div id="mi-seccion"&gt;</code> — solo uno por página.</dd>
+
+          <dt>class</dt>
+          <dd>Clase CSS: <code>&lt;p class="texto-rojo"&gt;</code> — se puede repetir.</dd>
+
+          <dt>style</dt>
+          <dd>CSS inline: <code>&lt;h1 style="color:red"&gt;</code> — no recomendado para proyectos grandes.</dd>
+
+          <dt>title</dt>
+          <dd>Tooltip al pasar el cursor: <code>&lt;abbr title="Cascading Style Sheets"&gt;CSS&lt;/abbr&gt;</code></dd>
+
+          <dt>lang</dt>
+          <dd>Idioma del contenido: <code>&lt;p lang="en"&gt;Hello world&lt;/p&gt;</code></dd>
+
+          <dt>hidden</dt>
+          <dd>Oculta el elemento: <code>&lt;div hidden&gt;No me ves&lt;/div&gt;</code></dd>
+
+          <dt>tabindex</dt>
+          <dd>Orden de tabulación con teclado: <code>&lt;button tabindex="1"&gt;</code></dd>
+
+          <dt>data-*</dt>
+          <dd>Atributos personalizados: <code>&lt;div data-usuario="sebas"&gt;</code> — accesibles desde JavaScript.</dd>
+        </dl>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         SECCIÓN 10 — ESTRUCTURA DEL HEAD
+    ══════════════════════════════════════ -->
+    <div class="categoria">
+      <div class="titulo-categoria">// 10 — Lo que va en &lt;head&gt; (no visible, pero esencial)</div>
+
+      <div class="demo demo-misc">
+        <pre><code>&lt;head&gt;
+
+  &lt;!-- Codificación de caracteres: siempre la primera línea --&gt;
+  &lt;meta charset="UTF-8"&gt;
+
+  &lt;!-- Hace que el sitio sea responsivo en móvil --&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;!-- Descripción para motores de búsqueda (SEO) --&gt;
+  &lt;meta name="description" content="Mi primera página web"&gt;
+
+  &lt;!-- Autor del documento --&gt;
+  &lt;meta name="author" content="Sebastián [Apellido]"&gt;
+
+  &lt;!-- Título de la pestaña del navegador --&gt;
+  &lt;title&gt;Mi primera página web&lt;/title&gt;
+
+  &lt;!-- Enlace a archivo CSS externo --&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+
+  &lt;!-- Favicon (ícono de la pestaña) --&gt;
+  &lt;link rel="icon" href="favicon.ico" type="image/x-icon"&gt;
+
+  &lt;!-- CSS escrito directamente aquí --&gt;
+  &lt;style&gt;
+    body { background-color: #f0f0f0; }
+  &lt;/style&gt;
+
+&lt;/head&gt;</code></pre>
+        <span class="explicacion">Nada del &lt;head&gt; se muestra en la página. Es información para el navegador, el SO y los bots de búsqueda.</span>
+      </div>
+    </div>
+
+
+    <!-- ══════════════════════════════════════
+         NOTA FINAL / CIERRE
+    ══════════════════════════════════════ -->
+    <div class="nota-html">
+      <strong>Recuerda:</strong> las etiquetas tienen que <strong>anidarse correctamente</strong>.
+      Si abres &lt;p&gt; dentro de &lt;div&gt;, debes cerrarlo antes de cerrar &lt;/div&gt;.
+      Un HTML mal formado puede causar comportamientos inesperados en el navegador.
+    </div>
+
+    <div class="nota-html" style="border-color:#27ae60; border-left-color:#27ae60; background:#f0fff4;">
+      <strong>Herramienta útil:</strong> abre el inspector del navegador con
+      <kbd>F12</kbd> o <kbd>Ctrl + Shift + I</kbd> y explora el DOM de esta misma página
+      para ver exactamente cómo el navegador interpreta cada etiqueta.
+    </div>
+
+  </div><!-- fin .pagina -->
+
+
+  <!-- PIE DE PÁGINA -->
+  <div class="pie-pagina">
+    <p>
+      &lt;/html&gt; &mdash; Fundamentos de HTML &mdash;
+      <span>Seminario Frontend 2026-2</span> &mdash;
+      Sebastián [Apellido] · UAM
+    </p>
+  </div>
+
+</body>
+</html>
